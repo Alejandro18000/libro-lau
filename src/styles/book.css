@@ -68,7 +68,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 16px 20px;
+  padding: 12px 20px 76px;
   z-index: 20;
 }
 
@@ -82,7 +82,7 @@ body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 1150px;
+  max-width: min(1040px, calc((100dvh - 116px) * 1.441));
   margin: auto;
   perspective: 2500px;
 }
@@ -1703,5 +1703,607 @@ body {
   .toc-vignette-quote {
     font-size: 0.74rem;
     line-height: 1.32;
+  }
+}
+
+
+/* ==========================================================================
+   CAPÍTULO II · NAVIDAD 2026: LÁMINA DE CARTA, DUAL SHAPE-OUTSIDE Y
+   VISOR «FOLIO SOBRE EL ESCRITORIO» (ESTÉTICA LIBRO DE LAU)
+   ========================================================================== */
+
+.chapter-intro-subtitle {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-warm);
+}
+
+.page-num-10 .chapter-intro-art {
+  max-width: 196px;
+  max-height: 196px;
+  mix-blend-mode: normal;
+  margin-bottom: 10px;
+}
+
+.page-folio-sheet.is-no-scroll {
+  position: relative;
+  overflow: hidden !important;
+  padding: 26px 26px 18px;
+}
+
+.folio-corner-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.folio-top-meta,
+.folio-bottom-num {
+  position: relative;
+  z-index: 2;
+}
+
+.page-num-11 .folio-top-meta {
+  justify-content: flex-end;
+  margin-left: auto;
+  width: 68%;
+  white-space: nowrap;
+}
+
+/* Pág. 11: Lámina de la carta ilustrada */
+.lau-letter-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 0 8px;
+}
+
+.lau-letter-mount {
+  width: 100%;
+  max-width: 96%;
+  background: #fffdf9;
+  padding: 9px 9px 8px;
+  border: 1px solid rgba(197, 155, 63, 0.45);
+  border-radius: 3px;
+  box-shadow:
+    0 14px 28px rgba(52, 28, 16, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+  cursor: zoom-in;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.lau-letter-mount:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(52, 28, 16, 0.2);
+}
+
+.lau-letter-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #f5eee2;
+}
+
+.lau-letter-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.lau-letter-mount:hover .lau-letter-img {
+  transform: scale(1.018);
+}
+
+.lau-letter-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 252, 240, 0.18) 0%, transparent 42%, rgba(50, 26, 16, 0.06) 100%);
+  pointer-events: none;
+}
+
+.lau-magnify-pill {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 19, 12, 0.78);
+  color: #f7e7b4;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.lau-letter-mount:hover .lau-magnify-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lau-letter-caption-bar {
+  margin-top: 7px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: #7c626e;
+}
+
+.lau-ink-cta {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(197, 155, 63, 0.65);
+  padding: 4px 8px;
+  font-family: var(--font-handwriting);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #7e2438;
+  cursor: pointer;
+  transition: color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.lau-ink-cta:hover {
+  color: #5b1827;
+  border-bottom-color: #7e2438;
+  transform: translateY(-1px);
+}
+
+/* Pág. 12: Carta completa con envoltura dual shape-outside (cero scroll) */
+.page-folio-prose .prose-flow-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: visible;
+  display: block;
+}
+
+.art-wrap-left {
+  float: left;
+  width: 0;
+  height: 100%;
+  pointer-events: none;
+  shape-margin: 10px;
+}
+
+.art-wrap-right {
+  float: right;
+  width: 0;
+  height: 100%;
+  pointer-events: none;
+  shape-margin: 10px;
+}
+
+/* Calibrado al perfil alfa real 10-bandas de lau_navidad_recto.webp */
+.page-num-12 .art-wrap-right {
+  width: 42%;
+  shape-outside: polygon(0 0, 100% 0, 100% 30%, 66% 24%, 14% 16%, 2% 8%);
+}
+
+.page-num-12 .art-wrap-left {
+  width: 39%;
+  shape-outside: polygon(0 70%, 30% 74%, 84% 84%, 100% 92%, 100% 100%, 0 100%);
+}
+
+.folio-title-group {
+  margin-bottom: 10px;
+}
+
+.folio-letter-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.75vw, 1.56rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #3b2832;
+}
+
+.folio-roman-inline {
+  font-style: italic;
+  color: #7e2438;
+  margin-right: 4px;
+}
+
+.folio-gold-rule {
+  width: 62px;
+  height: 1.5px;
+  margin-top: 6px;
+  background: linear-gradient(90deg, var(--gold-warm) 0%, rgba(197, 155, 63, 0.15) 100%);
+}
+
+.folio-prose-p {
+  font-family: var(--font-serif);
+  font-size: clamp(0.91rem, 1.02vw, 1.01rem);
+  line-height: 1.46;
+  color: var(--text-primary);
+  margin-bottom: 11px;
+  text-align: justify;
+}
+
+.folio-prose-p.has-dropcap::first-letter {
+  float: none;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.58em;
+  line-height: 1;
+  color: #7e2438;
+  padding-right: 2px;
+}
+
+.folio-closing-sign {
+  margin-top: 10px;
+  text-align: right;
+  font-family: var(--font-handwriting);
+  font-size: 1.54rem;
+  font-weight: 600;
+  color: #7e2438;
+  padding-right: 8px;
+}
+
+/* Pág. 13: Retrato a lápiz + último párrafo + firma */
+.page-num-13 .folio-top-meta {
+  justify-content: flex-end;
+  margin-left: auto;
+  width: 60%;
+}
+
+.folio-closing-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 8px 6px;
+}
+
+.clean-photo-frame.lau-portrait-frame {
+  max-width: 186px;
+  width: 54%;
+  padding: 7px 7px 11px;
+  margin: 0 auto;
+  background: #fffdf9;
+  border: 1px solid rgba(197, 155, 63, 0.42);
+  transform: rotate(-1.2deg);
+}
+
+.clean-photo-frame.lau-portrait-frame:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.lau-portrait-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 25%;
+  display: block;
+  border-radius: 1px;
+}
+
+.folio-closing-prose {
+  width: 100%;
+}
+
+.page-num-13 .folio-closing-sign {
+  padding-right: 112px;
+}
+
+@media (max-height: 790px) and (min-width: 769px) {
+  .page-folio-sheet.is-no-scroll {
+    padding: 18px 20px 10px;
+  }
+
+  .lau-letter-stage {
+    gap: 9px;
+    padding: 6px 0 4px;
+  }
+
+  .lau-letter-mount {
+    max-width: 92%;
+    padding: 7px 7px 6px;
+  }
+
+  .lau-ink-cta {
+    font-size: 1.24rem;
+    padding: 2px 6px;
+  }
+
+  .folio-title-group {
+    margin-bottom: 5px;
+  }
+
+  .folio-letter-heading {
+    font-size: 1.22rem;
+  }
+
+  .folio-prose-p {
+    font-size: 0.79rem;
+    line-height: 1.3;
+    margin-bottom: 6.5px;
+  }
+
+  .clean-photo-frame.lau-portrait-frame {
+    max-width: 146px;
+    padding: 5px 5px 9px;
+  }
+
+  .folio-closing-stage {
+    gap: 9px;
+    padding: 2px 6px 2px;
+  }
+
+  .folio-closing-sign {
+    margin-top: 4px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-folio-sheet.is-no-scroll {
+    overflow-y: auto !important;
+    padding: 16px 14px 12px;
+  }
+
+  .page-num-12 .art-wrap-left,
+  .page-num-12 .art-wrap-right {
+    display: none;
+  }
+
+  .folio-prose-p {
+    font-size: 0.84rem;
+    line-height: 1.44;
+  }
+}
+
+/* ==========================================================================
+   VISOR «FOLIO SOBRE EL ESCRITORIO» (TEMA CUERO & PAN DE ORO · LAU)
+   ========================================================================== */
+
+.folio-optical-loupe[hidden] {
+  display: none !important;
+}
+
+.folio-desk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, rgba(43, 31, 24, 0.78) 0%, rgba(18, 11, 7, 0.9) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  touch-action: none;
+  user-select: none;
+}
+
+.folio-desk-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folio-close-orb {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 1220;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  background: rgba(252, 248, 240, 0.95);
+  color: #3b2832;
+  font-size: 1.45rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.folio-close-orb:hover {
+  transform: scale(1.06);
+  background: #fffdf8;
+}
+
+.folio-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 28px 92px;
+  overflow: hidden;
+  cursor: default;
+}
+
+.folio-stage-viewport.is-pannable {
+  cursor: grab;
+}
+
+.folio-stage-viewport.is-pannable:active {
+  cursor: grabbing;
+}
+
+.folio-desk-overlay.is-loupe-mode .folio-stage-viewport {
+  cursor: crosshair;
+}
+
+.folio-canvas-wrap {
+  position: relative;
+  max-width: min(92vw, 1280px);
+  max-height: calc(100vh - 128px);
+  aspect-ratio: 2526 / 1786;
+  border-radius: 5px;
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(212, 175, 55, 0.32);
+  transform-origin: 50% 50%;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.folio-canvas-wrap.is-portrait {
+  height: calc(100vh - 132px);
+  width: auto;
+  max-width: min(88vw, 760px);
+}
+
+.folio-canvas-wrap.is-dragging {
+  transition: none;
+}
+
+.folio-manuscript-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 5px;
+}
+
+.folio-optical-loupe {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid #d4af37;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    inset 0 0 18px rgba(255, 240, 200, 0.28);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.folio-whisper-hint {
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1215;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: rgba(247, 231, 180, 0.94);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.folio-whisper-hint.is-hidden {
+  opacity: 0;
+}
+
+.folio-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1218;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(43, 27, 18, 0.94) 0%, rgba(24, 14, 9, 0.96) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+}
+
+.folio-dock-btn,
+.folio-dock-zoom-readout {
+  background: transparent;
+  border: none;
+  color: #f7e7b4;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.folio-dock-btn.is-icon {
+  padding: 5px 10px;
+  font-size: 0.98rem;
+}
+
+.folio-dock-zoom-readout {
+  min-width: 50px;
+  justify-content: center;
+  color: #e8c967;
+  padding: 5px 6px;
+}
+
+.folio-dock-btn:hover,
+.folio-dock-zoom-readout:hover {
+  background: rgba(212, 175, 55, 0.18);
+  color: #fff6dc;
+}
+
+.folio-dock-btn.is-active {
+  background: rgba(197, 155, 63, 0.34);
+  color: #fff8e2;
+}
+
+.folio-dock-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(212, 175, 55, 0.26);
+  margin: 0 3px;
+}
+
+@media (max-width: 680px) {
+  .folio-stage-viewport {
+    padding: 18px 10px 88px;
+  }
+
+  .folio-whisper-hint {
+    font-size: 0.8rem;
+    max-width: 92vw;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .folio-dock-btn {
+    padding: 6px 9px;
+    font-size: 0.64rem;
   }
 }

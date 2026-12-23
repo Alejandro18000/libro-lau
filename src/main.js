@@ -6,12 +6,13 @@
 import './styles/book.css';
 import { PageFlip } from 'page-flip';
 import confetti from 'canvas-confetti';
-import { bookMetadata } from './chapters/chaptersData.js';
+import { bookMetadata, manuscriptLetters } from './chapters/chaptersData.js';
 import { PetalsEffect } from './components/PetalsEffect.js';
 import { AudioController } from './components/AudioController.js';
 import { BookRenderer } from './components/BookRenderer.js';
 import { Lightbox } from './components/Lightbox.js';
 import { ChaptersModal } from './components/ChaptersModal.js';
+import { LauManuscriptViewer } from './components/LauManuscriptViewer.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   if (bookMetadata.title) {
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const petals = new PetalsEffect('petals-canvas');
   const audioController = new AudioController(bookMetadata.songDetails);
   const lightbox = new Lightbox();
+  const manuscriptViewer = new LauManuscriptViewer(manuscriptLetters);
 
   // 2. Renderizar páginas
   const renderer = new BookRenderer('flipbook');
@@ -35,9 +37,9 @@ document.addEventListener('DOMContentLoaded', () => {
     height: 680,
     size: 'stretch',
     minWidth: isMobile ? 320 : 260,
-    maxWidth: 580,
+    maxWidth: 520,
     minHeight: 360,
-    maxHeight: isMobile ? Math.min(680, window.innerHeight - 85) : 880,
+    maxHeight: isMobile ? Math.min(680, window.innerHeight - 85) : 720,
     maxShadowOpacity: isMobile ? 0.3 : 0.45,
     showCover: true,
     mobileScrollSupport: false,
@@ -130,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // 2. Gesto de Toque Intuitivo (Tap en el libro)
       if (Math.abs(diffX) < 15 && Math.abs(diffY) < 15 && duration < 350) {
         const target = e.target;
-        const isInteractive = target.closest('button, a, .clean-photo-frame, .chapter-item-btn, #track-progress-bar, .spotify-btn-action, input, select');
+        const isInteractive = target.closest('button, a, .clean-photo-frame, .chapter-item-btn, #track-progress-bar, .spotify-btn-action, [data-open-manuscript], input, select');
         if (isInteractive) {
           return;
         }
@@ -159,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (Date.now() - lastTouchHandledTime < 500) return;
 
     const target = e.target;
-    const isInteractive = target.closest('button, a, .clean-photo-frame, .chapter-item-btn, #track-progress-bar, .spotify-btn-action, input, select');
+    const isInteractive = target.closest('button, a, .clean-photo-frame, .chapter-item-btn, #track-progress-bar, .spotify-btn-action, [data-open-manuscript], input, select');
     if (isInteractive) return;
 
     if (pageFlip.getCurrentPageIndex() === 0) {
@@ -287,6 +289,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // 9b. Visor "Folio sobre el Escritorio" para cartas ilustradas
+  bookEl.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-manuscript]');
+    if (!trigger) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const idx = parseInt(trigger.getAttribute('data-open-manuscript'), 10) || 0;
+    manuscriptViewer.open(idx);
+  });
+
   // 10. Botones de pasar página
   if (prevBtn) {
     prevBtn.addEventListener('click', () => safeFlipPrev());
@@ -296,6 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('keydown', (e) => {
+    if (document.querySelector('.folio-desk-overlay.active, .lightbox-overlay.open, .chapters-modal-overlay.open')) return;
     if (e.key === 'ArrowRight') safeFlipNext();
     if (e.key === 'ArrowLeft') safeFlipPrev();
   });

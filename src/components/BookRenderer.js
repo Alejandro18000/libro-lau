@@ -4,7 +4,7 @@
  * Cada página integra la ilustración correspondiente al tema tratado.
  */
 
-import { bookMetadata, chapters, bookPages, asset } from '../chapters/chaptersData.js';
+import { bookMetadata, chapters, bookPages, manuscriptLetters, asset } from '../chapters/chaptersData.js';
 
 export class BookRenderer {
   constructor(containerId) {
@@ -76,7 +76,7 @@ export class BookRenderer {
 
   createPageElement(data) {
     const page = document.createElement('div');
-    page.className = 'page';
+    page.className = `page page-num-${data.pageNumber}`;
     page.setAttribute('data-page-num', data.pageNumber);
     if (data.hasMusicTrigger) {
       page.setAttribute('data-music-trigger', 'true');
@@ -108,6 +108,15 @@ export class BookRenderer {
         break;
       case 'epilogue_upcoming':
         innerContent = this.renderEpilogueUpcoming(data);
+        break;
+      case 'manuscript_letter_plate':
+        innerContent = this.renderManuscriptLetterPlate(data);
+        break;
+      case 'letter_folio_prose':
+        innerContent = this.renderLetterFolioProse(data);
+        break;
+      case 'letter_folio_closing':
+        innerContent = this.renderLetterFolioClosing(data);
         break;
       default:
         innerContent = `<div class="page-content-wrapper"><p>${data.content || ''}</p></div>`;
@@ -196,6 +205,7 @@ export class BookRenderer {
             ${data.title}
           </h1>
           <div class="gold-divider-line"></div>
+          ${data.subtitle ? `<p class="chapter-intro-subtitle">${data.subtitle}</p>` : ''}
         </div>
         <div class="page-footer-num">
           <span class="page-num-text">Pág. ${data.pageNumber}</span>
@@ -387,6 +397,92 @@ export class BookRenderer {
           </p>
         </div>
         <div class="page-footer-num">
+          <span class="page-num-text">Pág. ${data.pageNumber}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  renderManuscriptLetterPlate(data) {
+    const letterIdx = data.letterIndex ?? 0;
+    const letter = manuscriptLetters[letterIdx] || manuscriptLetters[0];
+    if (!letter) return '';
+    const aspectRatio = letter.aspectRatio || '2526 / 1786';
+
+    return `
+      <div class="page-content-wrapper page-folio-sheet is-no-scroll">
+        ${data.cornerArt ? `<img class="folio-corner-art" src="${data.cornerArt}" alt="" aria-hidden="true" />` : ''}
+        <div class="page-header-minimal folio-top-meta">
+          <span class="page-header-title">${data.plateLabel || ''}</span>
+        </div>
+        <div class="lau-letter-stage">
+          <div class="lau-letter-mount" data-open-manuscript="${letterIdx}" title="${data.zoomHint || 'Ampliar'}">
+            <div class="lau-letter-viewport" style="aspect-ratio: ${aspectRatio};">
+              <img class="lau-letter-img" src="${letter.image}" alt="${letter.caption || letter.title}" loading="eager" />
+              <div class="lau-letter-sheen" aria-hidden="true"></div>
+              <span class="lau-magnify-pill" aria-hidden="true">${data.zoomHint || 'Ampliar'}</span>
+            </div>
+            <div class="lau-letter-caption-bar">
+              <span>${data.dateLabel || letter.dateLabel || ''}</span>
+            </div>
+          </div>
+          <button type="button" class="lau-ink-cta" data-open-manuscript="${letterIdx}">
+            <span>✦ ${data.ctaPrimary || 'Abrir carta en grande'}</span>
+          </button>
+        </div>
+        <div class="page-footer-num folio-bottom-num">
+          <span class="page-num-text">Pág. ${data.pageNumber}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  renderLetterFolioProse(data) {
+    const paragraphsHtml = (data.paragraphs || []).map((text, idx) => {
+      const cls = idx === 0 ? 'folio-prose-p has-dropcap' : 'folio-prose-p';
+      return `<p class="${cls}">${text}</p>`;
+    }).join('');
+
+    return `
+      <div class="page-content-wrapper page-folio-sheet page-folio-prose is-no-scroll">
+        ${data.cornerArt ? `<img class="folio-corner-art" src="${data.cornerArt}" alt="" aria-hidden="true" />` : ''}
+        <article class="prose-flow-wrap">
+          <div class="art-wrap-left" aria-hidden="true"></div>
+          <div class="art-wrap-right" aria-hidden="true"></div>
+          <div class="folio-title-group">
+            <h2 class="folio-letter-heading"><span class="folio-roman-inline">${data.roman} ·</span> ${data.title}</h2>
+            <div class="folio-gold-rule" aria-hidden="true"></div>
+          </div>
+          ${paragraphsHtml}
+          ${data.closingSign ? `<p class="folio-closing-sign">${data.closingSign}</p>` : ''}
+        </article>
+        <div class="page-footer-num folio-bottom-num">
+          <span class="page-num-text">Pág. ${data.pageNumber}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  renderLetterFolioClosing(data) {
+    const paragraphsHtml = (data.paragraphs || []).map((text) => `<p class="folio-prose-p">${text}</p>`).join('');
+
+    return `
+      <div class="page-content-wrapper page-folio-sheet page-folio-closing is-no-scroll">
+        ${data.cornerArt ? `<img class="folio-corner-art" src="${data.cornerArt}" alt="" aria-hidden="true" />` : ''}
+        <div class="page-header-minimal folio-top-meta">
+          <span class="page-header-title">${data.plateLabel || ''}</span>
+        </div>
+        <div class="folio-closing-stage">
+          <div class="clean-photo-frame lau-portrait-frame" data-full-img="${data.portraitImg}" data-caption="${data.portraitCaption || ''}">
+            <img class="lau-portrait-img" src="${data.portraitImg}" alt="${data.portraitCaption || 'Retrato a lápiz'}" loading="eager" />
+            <div class="clean-photo-caption">${data.portraitCaption || ''}</div>
+          </div>
+          <div class="folio-closing-prose">
+            ${paragraphsHtml}
+            ${data.closingSign ? `<p class="folio-closing-sign">${data.closingSign}</p>` : ''}
+          </div>
+        </div>
+        <div class="page-footer-num folio-bottom-num">
           <span class="page-num-text">Pág. ${data.pageNumber}</span>
         </div>
       </div>
