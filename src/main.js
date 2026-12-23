@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Inicializar PageFlip optimizado para Móvil (Android & iPhone) y Escritorio
   const bookEl = document.getElementById('flipbook');
-  const isMobile = window.innerWidth <= 768;
+  const isMobile = window.innerWidth <= 860;
   const pageFlip = new PageFlip(bookEl, {
     width: 490,
     height: 680,
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     minWidth: isMobile ? 320 : 260,
     maxWidth: 520,
     minHeight: 360,
-    maxHeight: isMobile ? Math.min(680, window.innerHeight - 85) : 720,
+    maxHeight: isMobile ? Math.min(680, window.innerHeight - 92) : 720,
     maxShadowOpacity: isMobile ? 0.3 : 0.45,
     showCover: true,
     mobileScrollSupport: false,

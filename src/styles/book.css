@@ -2318,3 +2318,289 @@ body {
     font-size: 0.64rem;
   }
 }
+
+
+/* ==========================================================================
+   ESTÁNDAR RESPONSIVE MULTIDISPOSITIVO (LAU)
+   Móvil compacto (375×667), móvil estándar (390×844),
+   tablet (768×1024) y portátil compacto (1280×700).
+   ========================================================================== */
+
+/* Escritorio amplio: despejar pino/bayas superior derecha en Pág. 12 */
+.page-num-12 .art-wrap-right {
+  width: 45%;
+  shape-margin: 14px;
+}
+
+/* Portátil compacto (1280×700): música (Pág. 8), acuarelas y pies siempre visibles */
+@media (max-height: 790px) and (min-width: 861px) {
+  .page-content-wrapper {
+    padding: 16px 20px 10px;
+    overflow: hidden;
+  }
+
+  .page-header-minimal {
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+  }
+
+  .page-header-title {
+    font-size: 0.74rem;
+  }
+
+  .page-footer-num {
+    margin-top: 4px;
+    padding-top: 3px;
+  }
+
+  .page-num-text {
+    font-size: 0.78rem;
+  }
+
+  .letter-title {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+
+  .letter-paragraph {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 5.5px;
+  }
+
+  .watercolor-spot-art {
+    max-height: 62px;
+    max-width: 112px;
+    margin: 3px auto;
+  }
+
+  .single-photo-img {
+    height: 124px;
+  }
+
+  .scrapbook-img {
+    height: 88px;
+  }
+
+  .scrapbook-art {
+    max-height: 44px;
+    margin: 2px auto 0;
+  }
+
+  .closing-img {
+    height: 108px;
+  }
+
+  .closing-bouquet-art {
+    max-height: 52px;
+    margin: 2px auto 0;
+  }
+
+  /* Pág. 8 Reproductor completo dentro del área visible */
+  .music-thread-art {
+    max-height: 30px;
+    margin: 2px auto 4px;
+  }
+
+  .music-card-watercolor {
+    padding: 7px 10px;
+    margin-top: 4px;
+  }
+
+  .album-cover-thumb {
+    width: 36px;
+    height: 36px;
+  }
+
+  .song-title {
+    font-size: 0.94rem;
+  }
+
+  .song-artist {
+    font-size: 0.7rem;
+  }
+
+  .player-controls-line {
+    margin-top: 4px;
+    gap: 8px;
+  }
+
+  .btn-play-pause-track {
+    width: 26px;
+    height: 26px;
+  }
+
+  .spotify-btn-action {
+    padding: 4px 10px;
+    font-size: 0.68rem;
+    margin-top: 4px;
+  }
+
+  /* Págs. 12 y 13 en 1280×700 */
+  .page-folio-sheet.is-no-scroll {
+    padding: 14px 18px 8px;
+  }
+
+  .page-num-12 .folio-prose-p {
+    font-size: 0.73rem;
+    line-height: 1.23;
+    margin-bottom: 5px;
+  }
+
+  .page-num-13 .folio-top-meta {
+    width: 72%;
+    white-space: nowrap;
+  }
+
+  .clean-photo-frame.lau-portrait-frame {
+    max-width: 118px;
+    padding: 4px 4px 7px;
+  }
+
+  .clean-photo-frame.lau-portrait-frame .clean-photo-caption {
+    font-size: 0.72rem;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .page-num-13 .folio-prose-p {
+    font-size: 0.79rem;
+    line-height: 1.3;
+  }
+
+  .page-num-13 .folio-closing-sign {
+    font-size: 1.2rem;
+    padding-right: 116px;
+    margin-top: 3px;
+  }
+}
+
+/* Móvil y tablet (<= 860px): hoja única limpia sin recortes ni solapamiento */
+@media (max-width: 860px) {
+  .page-folio-sheet.is-no-scroll {
+    overflow: hidden !important;
+    padding: 14px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .page-folio-prose .prose-flow-wrap,
+  .page-folio-closing .folio-closing-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* Acuarelas de esquina como marca de agua suave para máxima legibilidad */
+  .page-folio-prose .folio-corner-art,
+  .page-folio-closing .folio-corner-art {
+    opacity: 0.2 !important;
+  }
+
+  .page-num-12 .art-wrap-left,
+  .page-num-12 .art-wrap-right {
+    display: none !important;
+  }
+
+  .folio-bottom-num {
+    flex-shrink: 0;
+    margin-top: 4px;
+    padding-top: 3px;
+  }
+
+  .folio-title-group {
+    margin-bottom: 6px;
+  }
+
+  .folio-letter-heading {
+    font-size: 1.18rem;
+  }
+
+  .page-num-12 .folio-prose-p {
+    font-size: 0.76rem;
+    line-height: 1.29;
+    margin-bottom: 6px;
+  }
+
+  .page-num-13 .folio-top-meta {
+    width: 100%;
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+
+  .folio-closing-stage {
+    gap: 8px;
+    padding: 4px 2px;
+    justify-content: flex-start;
+  }
+
+  .clean-photo-frame.lau-portrait-frame {
+    max-width: 132px;
+    padding: 5px 5px 8px;
+  }
+
+  .page-num-13 .folio-prose-p {
+    font-size: 0.8rem;
+    line-height: 1.32;
+    margin-bottom: 4px;
+  }
+
+  .page-num-13 .folio-closing-sign {
+    font-size: 1.22rem;
+    padding-right: 12px;
+    margin-top: 4px;
+  }
+}
+
+/* Móvil compacto (375×667) */
+@media (max-width: 860px) and (max-height: 700px) {
+  .page-num-12 .folio-prose-p {
+    font-size: 0.7rem;
+    line-height: 1.22;
+    margin-bottom: 4.5px;
+  }
+
+  .clean-photo-frame.lau-portrait-frame {
+    max-width: 102px;
+    padding: 4px 4px 6px;
+  }
+
+  .clean-photo-frame.lau-portrait-frame .clean-photo-caption {
+    font-size: 0.68rem;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .page-num-13 .folio-prose-p {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .page-num-13 .folio-closing-sign {
+    font-size: 1.12rem;
+    margin-top: 2px;
+  }
+}
+
+/* Barra inferior compacta para teléfonos (<= 560px): 0 desborde horizontal */
+@media (max-width: 560px) {
+  .bottom-control-bar {
+    gap: 5px;
+    padding: 6px 10px;
+    max-width: calc(100vw - 12px);
+  }
+
+  .nav-btn-action {
+    padding: 7px 10px;
+  }
+
+  .nav-btn-action .nav-btn-text {
+    display: none !important;
+  }
+
+  .page-indicator-badge {
+    padding: 5px 10px;
+    font-size: 0.82rem;
+  }
+}
